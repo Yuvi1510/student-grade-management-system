@@ -1,0 +1,97 @@
+@page "/students"
+@inject NavigationManager NavigationManager
+
+
+<div>
+    <div class="flex justify-between items-center mb-4">
+
+    <h4>Students</h4>
+    <button onclick="@addStudent" class="bg-gray-700 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded">
+        Add Student
+    </button>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div>
+            <p class="text-gray-600 text-sm">search by name or id</p>
+            <input type="text" placeholder="Search..." class="border border-gray-300 rounded px-2 py-1" />
+        </div>
+        <div>
+            <p class="text-gray-600 text-sm">Programme</p>
+            <select class="border border-gray-300 rounded px-2 ">
+                <option selected class="text-gray-600" value="">All</option>
+                <option class="text-gray-600" value="program1">Program 1</option>
+                <option class="text-gray-600" value="program2">Program 2</option>
+            </select>
+        </div>
+        <div>
+            <p class="text-gray-600 text-sm">Semester</p>
+            <select class="border border-gray-300 rounded px-2 ">
+                <option selected class="text-gray-600" value="">All</option>
+                <option class="text-gray-600" value="semester1">Semester 1</option>
+                <option class="text-gray-600" value="semester2">Semester 2</option>
+            </select>
+        </div>
+        <div>
+            <p class="text-gray-600 text-sm">Status</p>
+            <select class="border border-gray-300 rounded px-2 ">
+                <option selected class="text-gray-600" value="">All</option>
+                <option class="text-gray-600" value="active">Active</option>
+                <option class="text-gray-600" value="inactive">Inactive</option>
+            </select>
+        </div>
+
+        <div>
+            <button class="bg-gray-700 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded mt-6">
+                Filter
+            </button>
+        </div>
+    </div>
+
+    @* students list  *@
+    <div class="mt-4">
+        <table class="min-w-full border border-gray-300">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="px-4 py-2 border-b">Student ID</th>
+                    <th class="px-4 py-2 border-b">Name</th>
+                    <th class="px-4 py-2 border-b">Programme</th>
+                    <th class="px-4 py-2 border-b">Semester</th>
+                    <th class="px-4 py-2 border-b">Status</th>
+                    <th class="px-4 py-2 border-b">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <tr class="@((i % 2 == 0) ? "bg-gray-100" : "")">
+                        <td class="px-4 py-2 border-b">S00 @i</td>
+                        <td class="px-4 py-2 border-b">Student @i</td>
+                        <td class="px-4 py-2 border-b">Program @i</td>
+                        <td class="px-4 py-2 border-b">Semester @i</td>
+                        <td class="px-4 py-2 border-b">@((i % 2 == 0) ? "Active" : "Inactive")</td>
+                        <td class="px-4 py-2 border-b">
+                            <button class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-2 rounded mr-2">
+                                View
+                            </button>
+                            <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded mr-2">
+                                Edit
+                            </button>
+                            <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded">
+                                Deactivate
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+</div>
+</div>
+
+
+@code {
+    private void addStudent()
+    {
+        NavigationManager.NavigateTo("/students/add-edit");
+    }
+}

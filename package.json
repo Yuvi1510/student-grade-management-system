@@ -1,0 +1,26 @@
+{
+  "name": "student_grade_management_system",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000s\u0000t\u0000u\u0000d\u0000e\u0000n\u0000t\u0000-\u0000g\u0000r\u0000a\u0000d\u0000e\u0000-\u0000m\u0000a\u0000n\u0000a\u0000g\u0000e\u0000m\u0000e\u0000n\u0000t\u0000-\u0000s\u0000y\u0000s\u0000t\u0000e\u0000m\u0000\r\u0000 \u0000",
+  "main": "index.js",
+  "scripts": {
+    "tailwind": "npx @tailwindcss/cli -i ./wwwroot/css/tailwind.css -o ./wwwroot/css/output.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yuvi1510/student-grade-management-system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Yuvi1510/student-grade-management-system/issues"
+  },
+  "homepage": "https://github.com/Yuvi1510/student-grade-management-system#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

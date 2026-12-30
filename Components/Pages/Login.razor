@@ -1,16 +1,85 @@
+
 @page "/"
 @layout LoginLayout
+@inject NavigationManager NavigationManager
 
-<div class="login-card">
-    <h1 class="login-title">Grade Management System</h1>
-    <label class="form-label" for="username">Username:</label>
-    <input class="form-input form-field" type="text" id="username" />
-    <label class="form-label" for="password">Password:</label>
-    <input class="form-input form-field" type="password" id="password" />
+<div class="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-6 py-7 shadow-sm">
 
-    <button class="login-btn ">Login</button>
-    <div class="login-links">
-        <NavLink class="login-link">Forgot password or PIN?</NavLink>
-        <NavLink class="login-link">First time? Set up the app</NavLink>
+    <h1 class="mb-6 text-xl font-bold text-gray-900">
+        Grade Management System
+    </h1>
+
+    @if (loginFailed)
+    {
+        <p class="mb-4 text-sm text-red-600">
+            Invalid username or password. Please try again.
+        </p>
+    }
+
+    <div class="mb-5">
+        <label for="username" class="mb-2 block text-sm font-medium text-gray-700">
+            Username:
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            @bind="username"
+            class="h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-gray-600 focus:ring-2 focus:ring-gray-200"
+        />
     </div>
+
+    <div class="mb-7">
+        <label for="password" class="mb-2 block text-sm font-medium text-gray-700">
+            Password:
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            @bind="password"
+            class="h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-gray-600 focus:ring-2 focus:ring-gray-200"
+        />
+    </div>
+
+    <button
+        @onclick="OnLogin"
+        class="w-full rounded-md bg-gray-800 px-4 py-3 text-sm font-medium text-white transition hover:bg-gray-900 active:bg-black"
+    >
+        Login
+    </button>
+
+    <div class="mt-5 flex flex-col items-center gap-4">
+
+        <NavLink href="/forgot-password"
+                 class="text-xs text-gray-800 underline hover:text-gray-500">
+            Forgot password or PIN?
+        </NavLink>
+
+        <NavLink href="/setup"
+                 class="text-xs text-gray-800 underline hover:text-gray-500">
+            First time? Set up the app
+        </NavLink>
+
+    </div>
+
 </div>
+
+@code {
+    private string username = string.Empty;
+    private string password = string.Empty;
+    private bool loginFailed = false;
+
+    private void OnLogin()
+    {
+        if (username == "user" && password == "user123")
+        {
+            loginFailed = false;
+            NavigationManager.NavigateTo("/dashboard");
+        }
+        else
+        {
+            loginFailed = true;
+        }
+    }
+}
