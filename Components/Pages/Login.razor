@@ -44,9 +44,16 @@
 
     <button
         @onclick="OnLogin"
-        class="w-full rounded-md bg-gray-800 px-4 py-3 text-sm font-medium text-white transition hover:bg-gray-900 active:bg-black"
+        class=" mb-3 w-full rounded-md bg-gray-800 px-4 py-3 text-sm font-medium text-white transition hover:bg-gray-900 active:bg-black"
     >
-        Login
+        Login (Admin)
+    </button>
+
+    <button
+        @onclick="OnLogin"
+        class=" border-2 w-full rounded-md  px-4 py-3 text-sm font-medium text-black transition hover:bg-gray-300 active:bg-black"
+    >
+        Login (Teacher)
     </button>
 
     <div class="mt-5 flex flex-col items-center gap-4">

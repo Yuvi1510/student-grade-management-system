@@ -1,5 +1,86 @@
 @page "/students/add-edit"
 
-<div>
-    Add/Edit Student
+<div class="max-w-6xl mx-auto p-4 sm:p-6">
+    <h1 class="text-xl sm:text-2xl font-bold text-gray-900 mb-5">Add / edit student</h1>
+
+    <form>
+        <div class="flex flex-col md:flex-row gap-5 items-start">
+
+            @* Profile picture column *@
+            <div class="w-full md:w-48 lg:w-56 shrink-0 rounded border border-gray-300 p-3 bg-white flex flex-col items-center gap-3">
+                <div class="w-full h-44 border-2 border-dashed border-gray-400 rounded flex items-center justify-center text-sm text-gray-500">
+                    Profile picture
+                </div>
+
+                <input type="file" id="photoInput" class="hidden" accept="image/*" />
+                <label for="photoInput"
+                       class="w-full py-2 px-3 text-sm font-medium text-center text-gray-900 bg-white border border-gray-400 rounded cursor-pointer hover:bg-gray-50 transition-colors">
+                    Choose photo
+                </label>
+            </div>
+
+            @* Form data column *@
+            <div class="w-full flex-1 rounded border border-gray-300 p-4 sm:p-5 bg-white space-y-4">
+
+                <div class="flex flex-col">
+                    <label for="studentId" class="text-xs text-gray-600 mb-1">Student ID</label>
+                    <input type="text" id="studentId"
+                           class="w-full rounded border border-gray-400 px-3 py-2 text-sm text-gray-900 bg-white focus:border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-700" />
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="fullName" class="text-xs text-gray-600 mb-1">Full name</label>
+                    <input type="text" id="fullName"
+                           class="w-full rounded border border-gray-400 px-3 py-2 text-sm text-gray-900 bg-white focus:border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-700" />
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="email" class="text-xs text-gray-600 mb-1">Email</label>
+                    <input type="email" id="email"
+                           class="w-full rounded border border-gray-400 px-3 py-2 text-sm text-gray-900 bg-white focus:border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-700" />
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="phone" class="text-xs text-gray-600 mb-1">Phone</label>
+                    <input type="tel" id="phone"
+                           class="w-full rounded border border-gray-400 px-3 py-2 text-sm text-gray-900 bg-white focus:border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-700" />
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="programme" class="text-xs text-gray-600 mb-1">Programme</label>
+                    <select id="programme"
+                            class="w-full rounded border border-gray-400 px-3 py-2 text-sm text-gray-900 bg-white focus:border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-700">
+                        <option value="">[Select]</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="semester" class="text-xs text-gray-600 mb-1">Current semester</label>
+                    <select id="semester"
+                            class="w-full rounded border border-gray-400 px-3 py-2 text-sm text-gray-900 bg-white focus:border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-700">
+                        <option value="">[Semester - academic year]</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="class" class="text-xs text-gray-600 mb-1">Class</label>
+                    <input type="text" id="class"
+                           class="w-full rounded border border-gray-400 px-3 py-2 text-sm text-gray-900 bg-white focus:border-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-700" />
+                </div>
+
+            </div>
+        </div>
+
+        @* Action buttons *@
+        <div class="mt-6 flex items-center gap-3">
+            <button type="submit"
+                    class="px-4 py-2 text-sm font-medium text-white bg-neutral-800 rounded hover:bg-neutral-900 transition-colors">
+                Save
+            </button>
+            <button type="button"
+                    class="px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-400 rounded hover:bg-gray-50 transition-colors">
+                Cancel
+            </button>
+        </div>
+    </form>
 </div>
